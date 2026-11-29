@@ -15,9 +15,12 @@ jobs:
           echo "Clone URL:"
           git ls-remote "http://home-server.tail616a9c.ts.net/git/${GITHUB_REPOSITORY}.git"
 
-      - uses: actions/checkout@v4
-        with:
-          github-server-url: http://home-server.tail616a9c.ts.net/git/
+      - name: Checkout
+        run: |
+          git init
+          git remote add origin "http://home-server.tail616a9c.ts.net/git/${GITHUB_REPOSITORY}.git"
+          git fetch --depth=1 origin "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
 
       - name: Check formatting
         run: cargo fmt --all -- --check
