@@ -19,7 +19,6 @@ impl Logger {
         Self { output }
     }
 
-
     /// Logs a message with the specified priority.
     ///
     /// # Arguments
