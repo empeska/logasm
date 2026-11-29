@@ -10,11 +10,10 @@ jobs:
     env:
       GITHUB_SERVER_URL: http://home-server.tail616a9c.ts.net/git
     steps:
-      - name: Debug Forgejo environment
+      - name: Debug repository URL
         run: |
-          echo "GITHUB_SERVER_URL=$GITHUB_SERVER_URL"
-          echo "FORGEJO_SERVER_URL=$FORGEJO_SERVER_URL"
-          echo "GITHUB_REPOSITORY=$GITHUB_REPOSITORY"
+          echo "Clone URL:"
+          git ls-remote "http://home-server.tail616a9c.ts.net/git/${GITHUB_REPOSITORY}.git"
 
       - uses: actions/checkout@v4
         with:
