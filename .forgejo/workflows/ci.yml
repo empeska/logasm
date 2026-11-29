@@ -10,7 +10,15 @@ jobs:
     env:
       GITHUB_SERVER_URL: http://home-server.tail616a9c.ts.net/git
     steps:
+      - name: Debug Forgejo environment
+        run: |
+          echo "GITHUB_SERVER_URL=$GITHUB_SERVER_URL"
+          echo "FORGEJO_SERVER_URL=$FORGEJO_SERVER_URL"
+          echo "GITHUB_REPOSITORY=$GITHUB_REPOSITORY"
+
       - uses: actions/checkout@v4
+        with:
+          github-server-url: http://home-server.tail616a9c.ts.net/git/
 
       - name: Check formatting
         run: cargo fmt --all -- --check
