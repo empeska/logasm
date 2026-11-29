@@ -7,10 +7,10 @@ on:
 jobs:
   test:
     runs-on: debian
+    env:
+      GITHUB_SERVER_URL: http://home-server.tail616a9c.ts.net/git
     steps:
       - uses: actions/checkout@v4
-        with:
-        github-server-url: http://home-server.tail616a9c.ts.net/git
 
       - name: Check formatting
         run: cargo fmt --all -- --check
