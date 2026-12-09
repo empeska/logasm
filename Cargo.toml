@@ -2,6 +2,6 @@
 name = "logasm"
 version = "0.1.0"
 edition = "2024"
-license = "WTFPL"
+license = "0BSD"
 
 [dependencies]
