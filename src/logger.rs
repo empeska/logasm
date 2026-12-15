@@ -54,5 +54,7 @@ pub fn init(logger: Logger) -> Result<(), Logger> {
 }
 
 pub fn get() -> &'static Logger {
-    LOGGER.get().expect("Logger was not initialized! Call init() first.")
+    LOGGER
+        .get()
+        .expect("Logger was not initialized! Call init() first.")
 }

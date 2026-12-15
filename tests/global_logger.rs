@@ -1,13 +1,13 @@
-use logasm::{init, Logger};
+use logasm::{Logger, init};
 
 // Simulating a completely separate module in a user's app
 mod auth_module {
-    use logasm::{log};
-    use logasm::{Priority};
+    use logasm::Priority;
+    use logasm::log;
 
     pub fn login_user(username: &str) {
         // Uses the global logger without having it passed in!
-        log(Priority::Info, &format!("User '{username}' logged in"));
+        log(Priority::Info, format!("User '{username}' logged in"));
     }
 }
 

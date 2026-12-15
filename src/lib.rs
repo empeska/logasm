@@ -17,7 +17,7 @@
 //! ```
 mod logger;
 
-pub use logger::{init, Logger, Priority};
+pub use logger::{Logger, Priority, init};
 
 /// General log function that runs on an initialized global instance.
 pub fn log(priority: Priority, msg: impl AsRef<str>) {
