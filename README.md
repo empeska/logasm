@@ -15,9 +15,14 @@ use logasm::{Logger, Priority};
 fn main() {
     let logger = Logger::new();
 
+    // Local instance
     logger.log(Priority::Info, "Application started");
     logger.log(Priority::Warning, "Something unexpected happened");
     logger.log(Priority::Error, "An error occurred");
+
+    // Global instance
+    logasm::init(logger);
+    logasm::log(Priority::Info, "Hello from anywhere!");
 }
 ```
 it really is that simple.
