@@ -1,3 +1,4 @@
+use std::sync::OnceLock;
 mod output;
 mod outputenv;
 pub mod priority;
@@ -44,4 +45,14 @@ impl Default for Logger {
     fn default() -> Self {
         Self::new()
     }
+}
+
+static LOGGER: OnceLock<Logger> = OnceLock::new();
+
+pub fn init(logger: Logger) -> Result<(), Logger> {
+    LOGGER.set(logger)
+}
+
+pub fn get() -> &'static Logger {
+    LOGGER.get().expect("Logger was not initialized! Call init() first.")
 }

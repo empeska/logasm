@@ -1,6 +1,6 @@
 use super::priority::Priority;
 
-pub trait Output {
+pub trait Output: Send + Sync {
     fn format(&self, priority: Priority, msg: &str) -> String;
     fn log(&self, priority: Priority, msg: &str) {
         eprintln!("{}", self.format(priority, msg));

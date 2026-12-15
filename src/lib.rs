@@ -7,9 +7,19 @@
 //! ```
 //! use logasm::{Logger, Priority};
 //!
+//! // Local instance
 //! let logger = Logger::new();
 //! logger.log(Priority::Info, "Hello, world!");
+//!
+//! // Global instance
+//! logasm::init(logger);
+//! logasm::log(Priority::Info, "Hello from anywhere!");
 //! ```
-pub mod logger;
+mod logger;
 
-pub use logger::{Logger, Priority};
+pub use logger::{init, Logger, Priority};
+
+/// General log function that runs on an initialized global instance.
+pub fn log(priority: Priority, msg: impl AsRef<str>) {
+    logger::get().log(priority, msg.as_ref());
+}
